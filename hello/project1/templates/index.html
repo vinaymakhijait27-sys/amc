@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<!--[if lt IE 7]>      <html class="no-js lt-ie9 lt-ie8 lt-ie7"> <![endif]-->
+<!--[if IE 7]>         <html class="no-js lt-ie9 lt-ie8"> <![endif]-->
+<!--[if IE 8]>         <html class="no-js lt-ie9"> <![endif]-->
+<!--[if gt IE 8]>      <html class="no-js"> <!--<![endif]-->
+
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>Django Tutorial 2025</title>
+    <meta name="description" content="">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style> 
+        table, th, td {
+            border: 1px solid black;
+        }
+        table {
+  width: 100%;
+}
+
+th {
+  height: 70px;
+}
+    </style>
+</head>
+<body>
+
+    <h1>This Template is returned by Django Server</h1>
+
+    <table class="container">
+        <tr>
+            <th>S.No</th>
+            <th>Name</th>
+            <th>Age</th>
+            <th>Std.ID</th> 
+        </tr>
+        {% for people in peoples %}
+        <tr>
+            <td>{{ forloop.counter }}</td>
+            <td>{{ people.name }}</td>
+            <td>{{ people.age }}</td>
+            <td style="background:blue">
+                {% if people.age >= 18 %}
+                    👍
+                {% else %}
+                    👎
+                {% endif %}
+            </td>
+        </tr>
+
+        {% if people.age == 18 %}
+        <tr>
+            <td colspan="4">Francisco Chang from Mexico (Age is 18)</td>
+        </tr>
+        {% endif %}
+        {% empty %}
+        <tr>
+            <td colspan="4">No people found.</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <script src="" async defer></script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+{% comment %} {% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="card border-danger p-4 shadow">
+        <h4 class="text-danger mb-3">
+            <i class="fas fa-exclamation-triangle"></i> Confirm Deletion
+        </h4>
+
+        <p>Are you sure you want to delete <strong>{{ person.name }}</strong>?</p>
+
+        <form method="post">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-danger">
+                <i class="fas fa-trash-alt"></i> Yes, Delete
+            </button>
+            <a href="{% url 'person_list' %}" class="btn btn-secondary">
+                Cancel
+            </a>
+        </form>
+    </div>
+</div>
+{% endblock %} {% endcomment %}
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="card border-danger p-4 shadow">
+        <h4 class="text-danger mb-3">
+            <i class="fas fa-exclamation-triangle"></i> Confirm Deletion
+        </h4>
+
+        <p>Are you sure you want to delete <strong>{{ person.name }}</strong>?</p>
+
+        <form method="POST">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-danger">
+                <i class="fas fa-trash-alt"></i> Yes, Delete
+            </button>
+            <a class="btn btn-outline-secondary" href="{% url 'person_list' %}">
+                Cancel
+            </a>
+        </form>
+    </div>
+</div>
+{% endblock %}
+

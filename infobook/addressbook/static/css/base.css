@@ -1,0 +1,69 @@
+/* General Page Styles */
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background-color: #f8f9fa;
+    color: #212529;
+    margin: 0;
+    padding: 0;
+}
+
+/* Navbar Styling */
+.navbar {
+    background-color: #003366 !important;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.navbar-brand,
+.nav-link {
+    color: #ffffff !important;
+    font-weight: 500;
+}
+
+.navbar-brand i {
+    margin-right: 8px;
+}
+
+/* Card Styling */
+.card {
+    border-radius: 10px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+}
+
+/* Headings */
+h1, h2, h3, h4 {
+    font-weight: 600;
+    color: #003366;
+}
+
+/* Buttons */
+.btn-primary {
+    background-color: #0055a5;
+    border-color: #0055a5;
+}
+
+.btn-primary:hover {
+    background-color: #004080;
+    border-color: #004080;
+}
+
+.btn-danger {
+    background-color: #d9534f;
+    border-color: #d43f3a;
+}
+
+.btn-outline-secondary:hover {
+    background-color: #e2e6ea;
+}
+
+.me-2{
+    height: 56px;
+    width: 180px;
+}
+
+/* Confirmation Page Icons */
+i {
+    margin-right: 6px;
+}
+
+/* Footer (if you add la*

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Person List</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+        }
+        h1 {
+            color: #333;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        th, td {
+            padding: 12px 16px;
+            border: 1px solid #ccc;
+            text-align: left;
+        }
+        th {
+            background-color: #f4f4f4;
+        }
+        a {
+            text-decoration: none;
+            color: #0066cc;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+        .create-link {
+            margin-top: 20px;
+            display: inline-block;
+        }
+    </style>
+</head>
+<body>
+    <h1>Person List</h1>
+
+ {% if people %}
+<table class="table">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Age</th>
+            <th>Address</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for person in people %}
+        <tr>
+            <td>{{ person.name }}</td>
+            <td>{{ person.email }}</td>
+            <td>{{ person.age }}</td>
+            <td>{{ person.address }}</td>
+            <td>
+                
+    <!-- Edit Button -->
+    <a href="{% url 'edit_person' person.id %}" class="btn btn-primary btn-sm">Edit</a>
+    
+    <!-- Separator -->
+    <span class="mx-2">|</span>
+    
+    <!-- Delete Button -->
+    <a href="{% url 'delete_person' person.id %}" class="btn btn-danger btn-sm">Delete</a>
+</td>
+
+            
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p>No person records found.</p>
+{% endif %}
+
+<!-- Add New Button -->
+<a href="{% url 'create_person' %}" class="create-link">+ Add New Person</a>
